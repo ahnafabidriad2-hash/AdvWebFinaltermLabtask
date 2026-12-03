@@ -1,14 +1,17 @@
 import PropTypes from 'prop-types';
+import { useStudents } from '../context/StudentContext.jsx';
 
-export default function SearchBar({ value, onChange, placeholder = 'Search by name or major…' }) {
+export default function SearchBar({ placeholder = 'Search by name or major…' }) {
+  const { query, setQuery } = useStudents();
+
   return (
     <div className="search">
       <span className="search__icon" aria-hidden="true">🔍</span>
       <input
         type="search"
         className="input"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
         aria-label="Search students"
       />
@@ -17,7 +20,5 @@ export default function SearchBar({ value, onChange, placeholder = 'Search by na
 }
 
 SearchBar.propTypes = {
-  value: PropTypes.string.isRequired,
-  onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string,
 };

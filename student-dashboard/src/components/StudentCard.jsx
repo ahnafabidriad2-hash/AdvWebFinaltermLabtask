@@ -2,25 +2,18 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import CourseTag from './CourseTag.jsx';
 import StatBadge from './StatBadge.jsx';
+import { useStudents } from '../context/StudentContext.jsx';
 
-export default function StudentCard({
-  id,
-  name,
-  avatar,
-  gpa,
-  major,
-  credits = 0,
-  courses = [],
-  isFavorite = false,
-  onToggleFavorite,
-}) {
-  // Lab 02, Task 3: local toggle state drives the icon/color; the change is lifted to App
-  // so the header can show the total.
-  const [favorite, setFavorite] = useState(isFavorite);
+export default function StudentCard({ id, name, avatar, gpa, major, credits = 0, courses = [] }) {
+  const { isFavorite, toggleFavorite, removeStudent } = useStudents();
+
+  // Lab 02, Task 3: local toggle state drives the icon/color; the change is lifted to the
+  // shared store (StudentContext since Lab 03) so the header can show the total.
+  const [favorite, setFavorite] = useState(() => isFavorite(id));
 
   const handleFavorite = () => {
     setFavorite((f) => !f);
-    onToggleFavorite(id);
+    toggleFavorite(id);
   };
 
   return (
@@ -52,6 +45,10 @@ export default function StudentCard({
           <CourseTag key={c.name} courseName={c.name} color={c.color} />
         ))}
       </div>
+
+      <button type="button" className="btn btn--danger btn--small" onClick={() => removeStudent(id)}>
+        Remove Student
+      </button>
     </article>
   );
 }
@@ -69,6 +66,4 @@ StudentCard.propTypes = {
       color: PropTypes.string,
     })
   ),
-  isFavorite: PropTypes.bool,
-  onToggleFavorite: PropTypes.func.isRequired,
 };

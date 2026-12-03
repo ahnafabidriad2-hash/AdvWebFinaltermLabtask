@@ -1,44 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader.jsx';
 import StudentCard from './components/StudentCard.jsx';
 import StatBadge from './components/StatBadge.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import SortControls from './components/SortControls.jsx';
 import Spinner from './components/Spinner.jsx';
-import { fetchStudents } from './data/students.js';
+import AddStudentForm from './components/AddStudentForm.jsx';
+import Notification from './components/Notification.jsx';
+import { useStudents } from './context/StudentContext.jsx';
 
 export default function App() {
-  const [students, setStudents] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState('');
-  const [sortBy, setSortBy] = useState('default'); // 'default' | 'name' | 'gpa'
-  const [favorites, setFavorites] = useState([]);
-
-  // Lab 02, Task 1: simulated API fetch (1.5 s).
-  useEffect(() => {
-    const request = fetchStudents(1500);
-    request.promise.then((data) => {
-      setStudents(data);
-      setLoading(false);
-    });
-    return request.cancel; // cleanup if App unmounts before the "request" finishes
-  }, []);
-
-  const toggleFavorite = (id) =>
-    setFavorites((favs) => (favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id]));
-
-  // Lab 02, Tasks 2 & 5: derived filtering + sorting (the original array is never mutated).
-  const visibleStudents = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = q
-      ? students.filter(
-          (s) => s.name.toLowerCase().includes(q) || s.major.toLowerCase().includes(q)
-        )
-      : students;
-    if (sortBy === 'name') return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
-    if (sortBy === 'gpa') return [...filtered].sort((a, b) => b.gpa - a.gpa);
-    return filtered;
-  }, [students, query, sortBy]);
+  const { students, visibleStudents, loading, favoriteCount } = useStudents();
+  const [notice, setNotice] = useState('');
+  // Stable reference so re-renders (e.g. toggling a favorite) don't restart the 3 s dismiss timer.
+  const closeNotice = useCallback(() => setNotice(''), []);
 
   // Lab 02, Task 4: tab title reflects how many students are currently displayed.
   useEffect(() => {
@@ -55,7 +30,7 @@ export default function App() {
       <DashboardHeader
         title="Student Dashboard"
         tagline="Track students, courses and performance in one place"
-        favoriteCount={favorites.length}
+        favoriteCount={favoriteCount}
       />
 
       <main className="container">
@@ -63,13 +38,13 @@ export default function App() {
           <StatBadge label="Total Students" value={students.length} />
           <StatBadge label="Showing" value={visibleStudents.length} />
           <StatBadge label="Average GPA" value={avgGpa} />
-          <StatBadge label="Favorites" value={favorites.length} />
+          <StatBadge label="Favorites" value={favoriteCount} />
         </section>
 
         <section id="students">
           <div className="toolbar">
-            <SearchBar value={query} onChange={setQuery} />
-            <SortControls sortBy={sortBy} onSortChange={setSortBy} />
+            <SearchBar />
+            <SortControls />
           </div>
 
           {loading ? (
@@ -88,14 +63,18 @@ export default function App() {
                   major={s.major}
                   credits={s.credits}
                   courses={s.courses}
-                  isFavorite={favorites.includes(s.id)}
-                  onToggleFavorite={toggleFavorite}
                 />
               ))}
             </div>
           )}
         </section>
+
+        <section id="add-student">
+          <AddStudentForm onSuccess={(name) => setNotice(`${name} was added successfully.`)} />
+        </section>
       </main>
+
+      <Notification message={notice} onClose={closeNotice} />
     </div>
   );
 }
