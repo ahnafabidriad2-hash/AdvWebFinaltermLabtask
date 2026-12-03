@@ -1,17 +1,22 @@
 import PropTypes from 'prop-types';
+import StatBadge from './StatBadge.jsx';
 
 const NAV_LINKS = [
   { href: '#overview', label: 'Overview' },
   { href: '#students', label: 'Students' },
 ];
 
-export default function DashboardHeader({ title, tagline }) {
+export default function DashboardHeader({ title, tagline, favoriteCount }) {
   return (
     <header className="header">
       <div className="container header__inner">
         <div>
           <h1 className="header__title">{title}</h1>
           <p className="header__tagline">{tagline}</p>
+        </div>
+
+        <div className="header__actions">
+          <StatBadge label="★ Favorites" value={favoriteCount} />
         </div>
       </div>
 
@@ -33,4 +38,5 @@ export default function DashboardHeader({ title, tagline }) {
 DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
+  favoriteCount: PropTypes.number.isRequired,
 };

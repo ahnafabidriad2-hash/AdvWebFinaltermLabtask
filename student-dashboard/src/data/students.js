@@ -1,4 +1,4 @@
-// Mock data for the dashboard.
+// Mock data returned by the simulated API (Lab 02, Task 1).
 
 const COURSE_COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2', '#dc2626'];
 
@@ -71,3 +71,12 @@ export const initialStudents = [
     courses: toCourses(['Quantum Mechanics', 'Linear Algebra']),
   },
 ];
+
+// Simulates a network request that resolves after `delay` ms.
+export function fetchStudents(delay = 1500) {
+  let timer;
+  const promise = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(initialStudents), delay);
+  });
+  return { promise, cancel: () => clearTimeout(timer) };
+}

@@ -3,6 +3,7 @@
   /* colors */
   --color-primary: #4f46e5;
   --color-primary-soft: #eef2ff;
+  --color-favorite: #f59e0b;
   --color-bg: #f4f6fb;
   --color-surface: #ffffff;
   --color-text: #1f2937;
@@ -87,6 +88,12 @@ main.container {
   color: var(--color-muted);
 }
 
+.header__actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
 .nav {
   border-top: 1px solid var(--color-border);
 }
@@ -144,6 +151,91 @@ main.container {
   padding: var(--space-md) var(--space-lg);
 }
 
+/* ===== Toolbar ===== */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.search__icon {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search .input {
+  padding-left: 2.6rem;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.sort__label {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* ===== Inputs & buttons ===== */
+.input {
+  width: 100%;
+  padding: 0.65rem var(--space-md);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.6rem var(--space-lg);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn--small {
+  padding: 0.4rem var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 /* ===== Student grid & card ===== */
 .grid {
   display: grid;
@@ -165,6 +257,10 @@ main.container {
 
 .card:hover {
   transform: translateY(-3px);
+}
+
+.card--favorite {
+  border-color: var(--color-favorite);
 }
 
 .card__top {
@@ -207,6 +303,24 @@ main.container {
   gap: var(--space-xs);
 }
 
+.fav-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.fav-btn:hover {
+  transform: scale(1.2);
+}
+
+.fav-btn--on {
+  color: var(--color-favorite);
+}
+
 /* ===== CourseTag ===== */
 .tag {
   --tag-color: var(--color-primary);
@@ -218,4 +332,34 @@ main.container {
   color: var(--tag-color);
   background: color-mix(in srgb, var(--tag-color) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--tag-color) 40%, transparent);
+}
+
+/* ===== Spinner ===== */
+.spinner {
+  display: grid;
+  place-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  color: var(--color-muted);
+}
+
+.spinner__circle {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty {
+  text-align: center;
+  color: var(--color-muted);
+  padding: var(--space-xl);
 }

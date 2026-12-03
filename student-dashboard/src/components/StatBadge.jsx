@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-// Label/value pair. Reused in the summary row and every StudentCard.
+// Label/value pair. Reused in the header, the summary row and every StudentCard.
 export default function StatBadge({ label, value }) {
   return (
     <div className="stat">
