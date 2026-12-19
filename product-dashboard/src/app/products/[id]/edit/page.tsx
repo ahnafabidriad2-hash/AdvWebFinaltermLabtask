@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Alert from "@/custom_components/Alert";
 import ProductForm, { type ProductFormValues } from "@/custom_components/ProductForm";
+import TextLink from "@/custom_components/TextLink";
 import { api, getErrorMessages } from "@/lib/api";
 import { toNumber } from "@/lib/format";
 import type { ProductResponse } from "@/types/product";
@@ -55,8 +55,8 @@ export default function EditProductPage() {
 
   return (
     <>
-      <Link href={`/products/${id}`}>Back to details</Link>
-      <h1>Edit product</h1>
+      <TextLink href={`/products/${id}`}>Back to details</TextLink>
+      <h1 className="text-4xl font-bold">Edit product</h1>
       {initialValues ? (
         <ProductForm
           initialValues={initialValues}
@@ -67,7 +67,12 @@ export default function EditProductPage() {
       ) : errors.length > 0 ? (
         <Alert messages={errors} />
       ) : (
-        <p>Loading...</p>
+        <div
+          role="status"
+          className="h-96 max-w-xl animate-pulse rounded-sm bg-neutral-300 dark:bg-neutral-600"
+        >
+          <span className="sr-only">Loading...</span>
+        </div>
       )}
     </>
   );

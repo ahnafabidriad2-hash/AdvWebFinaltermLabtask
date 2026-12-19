@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ProductForm, { type ProductFormValues } from "@/custom_components/ProductForm";
+import TextLink from "@/custom_components/TextLink";
 import { api, getErrorMessages } from "@/lib/api";
 import { toNumber } from "@/lib/format";
 import type { ProductResponse } from "@/types/product";
@@ -41,8 +41,8 @@ export default function NewProductPage() {
 
   return (
     <>
-      <Link href="/products">Back to products</Link>
-      <h1>Add product</h1>
+      <TextLink href="/products">Back to products</TextLink>
+      <h1 className="text-4xl font-bold">Add product</h1>
       <ProductForm
         initialValues={emptyProduct}
         submitLabel="Create product"

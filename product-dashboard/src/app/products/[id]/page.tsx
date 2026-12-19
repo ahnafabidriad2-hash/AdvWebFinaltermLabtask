@@ -5,7 +5,10 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Alert from "@/custom_components/Alert";
+import Button, { buttonClasses } from "@/custom_components/Button";
 import PriceStockForm from "@/custom_components/PriceStockForm";
+import StatusPill from "@/custom_components/StatusPill";
+import TextLink from "@/custom_components/TextLink";
 import { api, getErrorMessages } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import type { Product, ProductResponse } from "@/types/product";
@@ -48,9 +51,18 @@ export default function ProductDetailsPage() {
   if (!product) {
     return (
       <>
-        <Link href="/products">Back to products</Link>
-        {notFound && <h1>Product not found</h1>}
-        {errors.length > 0 ? <Alert messages={errors} /> : <p>Loading...</p>}
+        <TextLink href="/products">Back to products</TextLink>
+        {notFound && <h1 className="text-4xl font-bold">Product not found</h1>}
+        {errors.length > 0 ? (
+          <Alert messages={errors} />
+        ) : (
+          <div
+            role="status"
+            className="h-72 animate-pulse rounded-sm bg-neutral-300 dark:bg-neutral-600"
+          >
+            <span className="sr-only">Loading...</span>
+          </div>
+        )}
       </>
     );
   }
@@ -62,30 +74,32 @@ export default function ProductDetailsPage() {
     { label: "Price", value: formatPrice(product.price) },
     { label: "Stock", value: product.stock },
     { label: "Category", value: product.category },
-    { label: "Status", value: product.isActive ? "Active" : "Inactive" },
+    { label: "Status", value: <StatusPill isActive={product.isActive} /> },
     { label: "Created", value: new Date(product.createdAt).toLocaleString("en-GB") },
     { label: "Updated", value: new Date(product.updatedAt).toLocaleString("en-GB") },
   ];
 
   return (
     <>
-      <Link href="/products">Back to products</Link>
-      <div>
-        <h1>{product.name}</h1>
-        <div>
-          <button type="button" disabled={toggling} onClick={handleToggle}>
+      <TextLink href="/products">Back to products</TextLink>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="min-w-0 text-4xl font-bold wrap-break-word">{product.name}</h1>
+        <div className="flex gap-2">
+          <Button variant="secondary" disabled={toggling} onClick={handleToggle}>
             Toggle Active
-          </button>
-          <Link href={`/products/${product.id}/edit`}>Edit</Link>
+          </Button>
+          <Link href={`/products/${product.id}/edit`} className={buttonClasses("primary")}>
+            Edit
+          </Link>
         </div>
       </div>
       <Alert messages={errors} />
-      <div>
-        <dl>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <dl className="divide-y divide-neutral-500 rounded-sm border border-neutral-500 bg-white px-5 dark:divide-neutral-500 dark:border-neutral-500 dark:bg-asphalt-raised">
           {fields.map((field) => (
-            <div key={field.label}>
-              <dt>{field.label}</dt>
-              <dd>{field.value}</dd>
+            <div key={field.label} className="flex justify-between gap-4 py-3 text-sm">
+              <dt className="text-neutral-700 dark:text-neutral-300">{field.label}</dt>
+              <dd className="min-w-0 text-right font-medium wrap-break-word">{field.value}</dd>
             </div>
           ))}
         </dl>

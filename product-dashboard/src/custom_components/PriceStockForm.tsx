@@ -5,6 +5,7 @@ import { api, getErrorMessages } from "@/lib/api";
 import { toNumber } from "@/lib/format";
 import type { Product, ProductResponse } from "@/types/product";
 import Alert from "./Alert";
+import Button from "./Button";
 import FormField from "./FormField";
 
 type PriceStockFormProps = {
@@ -35,10 +36,14 @@ export default function PriceStockForm({ product, onUpdated }: PriceStockFormPro
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <h2>Update price and stock</h2>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-4 rounded-sm border border-neutral-500 bg-white p-5 dark:border-neutral-500 dark:bg-asphalt-raised"
+    >
+      <h2 className="text-lg font-semibold">Update price and stock</h2>
       <Alert messages={errors} />
-      <div>
+      <div className="grid gap-4 sm:grid-cols-2">
         <FormField
           label="Price"
           type="number"
@@ -55,9 +60,9 @@ export default function PriceStockForm({ product, onUpdated }: PriceStockFormPro
           onChange={(e) => setStock(e.target.value)}
         />
       </div>
-      <button type="submit" disabled={submitting}>
+      <Button type="submit" disabled={submitting}>
         {submitting ? "Updating..." : "Update"}
-      </button>
+      </Button>
     </form>
   );
 }

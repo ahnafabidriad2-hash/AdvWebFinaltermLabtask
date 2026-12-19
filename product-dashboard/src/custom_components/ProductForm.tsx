@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Alert from "./Alert";
+import Button from "./Button";
 import FormField from "./FormField";
 
 // Inputs work with text; the page converts price and stock before sending them.
@@ -45,7 +46,11 @@ export default function ProductForm({
 
   return (
     // noValidate: let the backend validate, so its messages can be shown.
-    <form onSubmit={handleSubmit} noValidate>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="max-w-xl space-y-4 rounded-sm border border-neutral-500 bg-white p-5 sm:p-6 dark:border-neutral-500 dark:bg-asphalt-raised"
+    >
       <Alert messages={errors} />
       <FormField
         label="Name"
@@ -59,7 +64,7 @@ export default function ProductForm({
         invalid={isInvalid("description")}
         onChange={(e) => setText("description", e.target.value)}
       />
-      <div>
+      <div className="grid gap-4 sm:grid-cols-2">
         <FormField
           label="Price"
           type="number"
@@ -82,17 +87,18 @@ export default function ProductForm({
         invalid={isInvalid("category")}
         onChange={(e) => setText("category", e.target.value)}
       />
-      <label>
+      <label className="flex w-fit cursor-pointer items-center gap-2 font-medium hover:text-brand dark:hover:text-sky-300">
         <input
           type="checkbox"
+          className="size-4 accent-brand"
           checked={values.isActive}
           onChange={(e) => setValues((current) => ({ ...current, isActive: e.target.checked }))}
         />
         Active
       </label>
-      <button type="submit" disabled={submitting}>
+      <Button type="submit" disabled={submitting}>
         {submitting ? "Saving..." : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }

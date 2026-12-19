@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product, ProductResponse } from "@/types/product";
 import Alert from "./Alert";
+import Button from "./Button";
 import ProductCard from "./ProductCard";
 
 type ProductListProps = {
@@ -44,16 +45,16 @@ export default function ProductList({ products, onChange }: ProductListProps) {
   }
 
   return (
-    <div className="grid-products">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
         <ProductCard key={product.id} product={product}>
-          <div>
-            <button type="button" disabled={busy} onClick={() => handleToggle(product.id)}>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" disabled={busy} onClick={() => handleToggle(product.id)}>
               Toggle Active
-            </button>
-            <button type="button" disabled={busy} onClick={() => handleDelete(product)}>
+            </Button>
+            <Button variant="danger" disabled={busy} onClick={() => handleDelete(product)}>
               Delete
-            </button>
+            </Button>
           </div>
           {failure?.id === product.id && <Alert messages={failure.messages} />}
         </ProductCard>
