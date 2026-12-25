@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* dark: classes work when <html> has the "dark" class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+
+  --color-brand: #0b4f9e; /* headings, links and main buttons */
+  --color-brand-dark: #073670;
+  --color-tag: #ffd21f; /* prices, like a shelf label */
+
+  --color-floor: #e6eae8; /* page background */
+  --color-asphalt: #2b302f; /* page background in dark mode */
+  --color-asphalt-raised: #383e3d;
+}
+
+.dark {
+  color-scheme: dark;
+}
